@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee                               http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <!-- ===========================
+         1. WELCOME FILES
+    ============================ -->
+    <welcome-file-list>
+     
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+    <!-- ===========================
+         2. SERVLET DECLARATIONS
+    ============================ -->
+    <!-- Login Servlet -->
+    
+    <!-- Register Servlet -->
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.mobilestore.servlet.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+    <!-- Order Servlet -->
+    <servlet>
+        <servlet-name>OrderServlet</servlet-name>
+        <servlet-class>com.mobilestore.servlet.OrderServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrderServlet</servlet-name>
+        <url-pattern>/order</url-pattern>
+    </servlet-mapping>
+    <!-- Cart Servlet -->
+    <servlet>
+    <servlet-name>CartServlet</servlet-name>
+    <servlet-class>com.mobilestore.servlet.CartServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CartServlet</servlet-name>
+    <url-pattern>/cart</url-pattern>
+</servlet-mapping>
+       <!-- =============
+         3. ERROR HANDLING (Optional)
+    ============================ -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error500.jsp</location>
+    </error-page>
+    <!-- ===========================
+         4. SESSION TIMEOUT
+    ============================ -->
+    <servlet>
+    <servlet-name>TestDBServlet</servlet-name>
+    <servlet-class>com.mobilestore.test.TestDBServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>TestDBServlet</servlet-name>
+    <url-pattern>/testdb</url-pattern>
+</servlet-mapping>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+</web-app>
